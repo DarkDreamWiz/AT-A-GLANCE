@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenGlance-Ultima Demo</title>
+    <meta name="description" content="Test page for ZenGlance-Ultima userscript - Premium link preview system">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.8;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 4px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin: 30px 0 16px;
+            color: #8b9cff;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .link-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-card h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .link-card p {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 16px;
+        }
+
+        .link-card a {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: rgba(102, 126, 234, 0.15);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .link-card a:hover {
+            background: rgba(102, 126, 234, 0.25);
+            transform: scale(1.05);
+        }
+
+        .instruction {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.4);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .instruction-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .instruction-title::before {
+            content: "💡";
+            font-size: 28px;
+        }
+
+        .instruction ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .instruction li {
+            padding: 8px 0;
+            padding-left: 32px;
+            position: relative;
+        }
+
+        .instruction li::before {
+            content: "→";
+            position: absolute;
+            left: 8px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: #8b9cff;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-item strong {
+            color: #8b9cff;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 ZenGlance-Ultima</h1>
+            <p class="subtitle">Premium Browser-Agnostic Link Preview System</p>
+            <div>
+                <span class="badge">✨ Zen Aesthetics</span>
+                <span class="badge">🚀 CORS-Aware</span>
+                <span class="badge">🎯 Smart Context</span>
+                <span class="badge">🎨 Glassmorphism</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                Script Active - Ready to Glance!
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>📖 How to Use</h2>
+            
+            <div class="instruction">
+                <div class="instruction-title">Quick Start</div>
+                <ul>
+                    <li>Hold <code>Alt</code> and click any link below to open in Glance mode</li>
+                    <li>Click the backdrop or press <code>Escape</code> to close</li>
+                    <li>Click <code>↗</code> to open in a new tab</li>
+                    <li>Click <code>×</code> to close the Glance</li>
+                </ul>
+            </div>
+
+            <div class="instruction">
+                <div class="instruction-title">Smart Context (Auto-Glance)</div>
+                <ul>
+                    <li>On pinned sites (reddit, HN, GitHub), links open in Glance WITHOUT Alt key</li>
+                    <li>Customize pinned sites in the script's <code>CONFIG.pinnedUrls</code></li>
+                    <li>Perfect for news aggregators and social platforms</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Test Links</h2>
+            
+            <h3>General Websites</h3>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>Wikipedia</h4>
+                    <p>Test with a knowledge base article</p>
+                    <a href="https://en.wikipedia.org/wiki/Web_browser" target="_blank">Open Article</a>
+                </div>
+                <div class="link-card">
+                    <h4>GitHub</h4>
+                    <p>Preview repository pages</p>
+                    <a href="https://github.com/topics/javascript" target="_blank">Browse Topics</a>
+                </div>
+                <div class="link-card">
+                    <h4>MDN Docs</h4>
+                    <p>Technical documentation</p>
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">View Docs</a>
+                </div>
+                <div class="link-card">
+                    <h4>CSS Tricks</h4>
+                    <p>Web development articles</p>
+                    <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">Flexbox Guide</a>
+                </div>
+            </div>
+
+            <h3>YouTube Videos (Auto-Embed)</h3>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>Tech Talk</h4>
+                    <p>Automatically converts to embed format with autoplay</p>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Watch Video</a>
+                </div>
+                <div class="link-card">
+                    <h4>Short Link Format</h4>
+                    <p>Also works with youtu.be links</p>
+                    <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank">Watch Video</a>
+                </div>
+            </div>
+
+            <h3>CORS-Protected Sites (Error Handling Test)</h3>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>Google</h4>
+                    <p>Tests X-Frame-Options blocking</p>
+                    <a href="https://www.google.com" target="_blank">Try Google</a>
+                </div>
+                <div class="link-card">
+                    <h4>Twitter/X</h4>
+                    <p>Tests CORS error handling</p>
+                    <a href="https://twitter.com" target="_blank">Try Twitter</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✨ Features</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>🎨 Premium UI</strong>
+                    Glassmorphism design with backdrop blur, multi-layered shadows, and smooth spring animations
+                </div>
+                <div class="feature-item">
+                    <strong>🎯 Smart Triggers</strong>
+                    Alt+Click anywhere, or auto-trigger on your favorite pinned sites
+                </div>
+                <div class="feature-item">
+                    <strong>🛡️ CORS-Aware</strong>
+                    Elegant error handling for sites that block iframe embedding
+                </div>
+                <div class="feature-item">
+                    <strong>📺 YouTube Optimized</strong>
+                    Auto-converts to embed format with autoplay for seamless viewing
+                </div>
+                <div class="feature-item">
+                    <strong>⚡ Performance</strong>
+                    Memory-efficient with complete DOM cleanup and scroll locking
+                </div>
+                <div class="feature-item">
+                    <strong>⌨️ Keyboard Shortcuts</strong>
+                    Escape to close, Alt+Click to open - intuitive controls
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ Configuration</h2>
+            <p>Customize ZenGlance by editing the <code>CONFIG</code> object in the userscript:</p>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>Pinned URLs</strong>
+                    Add sites that auto-trigger Glance without Alt key
+                </div>
+                <div class="feature-item">
+                    <strong>Animation Duration</strong>
+                    Adjust entrance/exit animation speed (default: 300ms)
+                </div>
+                <div class="feature-item">
+                    <strong>Window Size</strong>
+                    Change Glance dimensions (default: 85vw × 85vh)
+                </div>
+                <div class="feature-item">
+                    <strong>Backdrop Effect</strong>
+                    Customize blur amount and brightness
+                </div>
+                <div class="feature-item">
+                    <strong>Load Timeout</strong>
+                    Set CORS detection timeout (default: 2000ms)
+                </div>
+                <div class="feature-item">
+                    <strong>Visual Style</strong>
+                    Modify border radius, shadows, and colors
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for the Zen Browser community</p>
+            <p>ZenGlance-Ultima v1.0.0 | MIT License</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check if Tampermonkey script is loaded
+        window.addEventListener('load', () => {
+            const statusIndicator = document.querySelector('.status-indicator');
+            
+            // Simple check - if the script is loaded, it will add classes to body on Glance open
+            setTimeout(() => {
+                const scriptLoaded = typeof GM_info !== 'undefined' || 
+                                   document.querySelector('style[data-zen-glance]');
+                
+                if (!scriptLoaded) {
+                    statusIndicator.innerHTML = `
+                        <span style="width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></span>
+                        Script Not Detected - Install Tampermonkey
+                    `;
+                    statusIndicator.style.background = 'rgba(239, 68, 68, 0.2)';
+                    statusIndicator.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

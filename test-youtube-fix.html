@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenGlance Click Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .link-box {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .link-box:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .click-counter {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 ZenGlance Click Handler Test</h1>
+    
+    <div class="instructions">
+        <strong>📋 Test Instructions:</strong>
+        <ol>
+            <li><strong>Normal Click Test:</strong> Click the links below normally (without Alt key). They should navigate normally.</li>
+            <li><strong>Alt+Click Test:</strong> Hold Alt and click the links. ZenGlance preview should open.</li>
+            <li><strong>YouTube Simulation:</strong> The dynamic content section simulates YouTube's behavior.</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 1: Normal Link Clicks</h2>
+        <p>These links should work normally when clicked without Alt key:</p>
+        <a href="https://www.google.com" class="link-box" onclick="logClick('Google', event)">Google</a>
+        <a href="https://www.github.com" class="link-box" onclick="logClick('GitHub', event)">GitHub</a>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="link-box" onclick="logClick('YouTube Video', event)">YouTube Video</a>
+        
+        <div class="status" id="clickLog">
+            <strong>Click Log:</strong>
+            <div class="click-counter" id="clickCounter">Clicks: 0</div>
+            <div id="logContent"></div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Dynamic Content (YouTube-like)</h2>
+        <p>Simulates YouTube's dynamic content loading:</p>
+        <div id="dynamicContent">
+            <button onclick="addDynamicLink()" style="padding: 10px 20px; background: #4caf50; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                Add Dynamic Link (like YouTube does)
+            </button>
+            <div id="dynamicLinks" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Alt Key Status</h2>
+        <p>Current Alt key status: <span id="altStatus" style="font-weight: bold; color: #667eea;">Not Pressed</span></p>
+        <p style="color: #666; font-size: 14px;">This shows if the Alt key tracking is working correctly.</p>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        
+        function logClick(linkName, event) {
+            clickCount++;
+            document.getElementById('clickCounter').textContent = `Clicks: ${clickCount}`;
+            
+            const logContent = document.getElementById('logContent');
+            const time = new Date().toLocaleTimeString();
+            const altPressed = event.altKey ? '✅ Alt+Click' : '❌ Normal Click';
+            
+            logContent.innerHTML = `<div style="margin: 5px 0; padding: 5px; background: #f0f0f0; border-radius: 3px;">
+                [${time}] ${linkName} - ${altPressed}
+            </div>` + logContent.innerHTML;
+            
+            // If Alt is pressed, prevent navigation for testing
+            if (event.altKey) {
+                event.preventDefault();
+                console.log('Alt+Click detected - ZenGlance should handle this');
+            } else {
+                // For testing, prevent navigation but log it
+                event.preventDefault();
+                console.log('Normal click - should navigate normally');
+            }
+        }
+
+        function addDynamicLink() {
+            const container = document.getElementById('dynamicLinks');
+            const linkCount = container.children.length + 1;
+            const link = document.createElement('a');
+            link.href = `https://www.youtube.com/watch?v=test${linkCount}`;
+            link.className = 'link-box';
+            link.textContent = `Dynamic Video ${linkCount}`;
+            link.onclick = (e) => logClick(`Dynamic Video ${linkCount}`, e);
+            container.appendChild(link);
+        }
+
+        // Track Alt key for display
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Alt') {
+                document.getElementById('altStatus').textContent = '🟢 PRESSED';
+                document.getElementById('altStatus').style.color = '#4caf50';
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'Alt') {
+                document.getElementById('altStatus').textContent = 'Not Pressed';
+                document.getElementById('altStatus').style.color = '#667eea';
+            }
+        });
+
+        console.log('✅ Test page loaded. Install ZenGlance userscript and test the behavior.');
+    </script>
+</body>
+</html>
